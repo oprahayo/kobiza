@@ -1,0 +1,8 @@
+import { Link } from '@inertiajs/react';
+import { useEffect, useRef, useState } from 'react';
+
+export default function NotificationBell({ initial }: { initial: number }) {
+    const [unread,setUnread]=useState(initial); const previous=useRef(initial);
+    useEffect(()=>{const poll=async()=>{try{const response=await fetch(route('api.notifications'),{headers:{Accept:'application/json'}});if(!response.ok)return;const data=await response.json();if(data.unread>previous.current&&data.preference?.sound_enabled){const audio=new Audio('data:audio/wav;base64,UklGRjIAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQ4AAACAqL/A2OC4oICA');audio.volume=.15;audio.play().catch(()=>{});}if(data.unread>previous.current&&data.preference?.pwa_enabled&&Notification.permission==='granted'){new Notification(data.notifications?.[0]?.title||'Kobiza notification',{body:data.notifications?.[0]?.message});}previous.current=data.unread;setUnread(data.unread);}catch{}};const id=window.setInterval(poll,15000);return()=>window.clearInterval(id)},[]);
+    return <Link href={route('notifications.index')} aria-label={`${unread} unread notifications`} className="relative flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 text-slate-500 hover:bg-slate-50"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" className="h-5 w-5"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg>{unread>0&&<span className="absolute -right-1 -top-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-rose-500 px-1 text-[10px] font-semibold text-white">{Math.min(unread,99)}</span>}</Link>;
+}

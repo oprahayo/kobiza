@@ -1,0 +1,7 @@
+import PublicLayout from '@/Layouts/PublicLayout';
+
+export default function Loyalty({account,store}:any){
+    const money=(value:any)=>new Intl.NumberFormat('en-NG',{style:'currency',currency:store.currency}).format(Number(value||0));
+    const measures=[['Points',Number(account.points).toLocaleString()],['Cashback',money(account.cashback)],['Visits',account.visits],['Stamps',account.stamps]];
+    return <PublicLayout title="Loyalty account" store={store} cartCount={0}><main className="mx-auto max-w-xl px-4 py-10"><section className="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm"><div className="bg-[#040B26] p-6 text-white"><p className="text-xs font-semibold uppercase tracking-wider text-[#FE851D]">Kobiza loyalty</p><h1 className="mt-2 text-2xl font-semibold">{account.programme}</h1><p className="mt-1 text-sm text-slate-300">{account.customer}'s secure reward balance</p></div><div className="grid grid-cols-2 gap-px bg-slate-100">{measures.map(([label,value])=><div key={String(label)} className="bg-white p-5"><p className="text-xs font-semibold uppercase tracking-wide text-slate-400">{label}</p><p className="mt-1 text-xl font-semibold text-[#040B26]">{value}</p></div>)}</div>{account.tier&&<p className="border-t border-slate-100 p-4 text-center text-sm font-semibold text-[#D94E00]">{account.tier} tier</p>}</section><p className="mt-4 text-center text-xs leading-5 text-slate-500">This private link contains no phone number, email address or transaction history. Ask the merchant to redeem a reward.</p></main></PublicLayout>;
+}

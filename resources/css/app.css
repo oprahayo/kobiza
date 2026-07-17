@@ -1,0 +1,100 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    html {
+        color-scheme: light;
+    }
+
+    body {
+        @apply bg-[#FFF8F3] text-slate-900;
+    }
+
+    ::selection {
+        @apply bg-[#FFD9C2] text-[#040B26];
+    }
+}
+
+@layer components {
+    .input {
+        @apply block h-11 w-full rounded-xl border-slate-200 bg-white px-3 py-2 text-sm text-slate-800 shadow-sm placeholder:text-slate-400 focus:border-[#FE6207] focus:ring-[#FE6207]/20;
+    }
+
+    .kobiza-merchant {
+        @apply text-sm;
+    }
+
+    .kobiza-merchant h1 {
+        @apply !text-2xl leading-8;
+    }
+
+    .kobiza-merchant h2 {
+        @apply text-base font-semibold text-[#040B26];
+    }
+
+    .kobiza-merchant table th,
+    .kobiza-merchant table td {
+        @apply !py-2.5;
+    }
+
+    .merchant-page {
+        @apply px-4 py-5 sm:px-5 lg:px-6 lg:py-5;
+    }
+
+    .page-subtitle {
+        @apply mt-1 text-sm text-slate-500;
+    }
+
+    .eyebrow {
+        @apply text-xs font-semibold uppercase tracking-wide text-[#D94E00];
+    }
+
+    .field-label {
+        @apply text-xs font-semibold text-slate-600;
+    }
+
+    .compact-panel {
+        @apply overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm;
+    }
+
+    .compact-panel-header {
+        @apply flex min-h-11 items-center justify-between gap-3 border-b border-slate-100 px-4 py-2;
+    }
+
+    .compact-panel-header > span {
+        @apply text-xs text-slate-400;
+    }
+
+    .compact-button {
+        @apply inline-flex min-h-11 items-center justify-center rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-slate-600;
+    }
+
+    .primary-button {
+        @apply inline-flex min-h-11 items-center justify-center rounded-xl bg-[#FE6207] px-4 py-2 text-sm font-semibold text-white;
+    }
+
+    .tour-spotlight {
+        @apply relative z-[60] rounded-xl ring-4 ring-[#FE6207] ring-offset-4;
+        box-shadow: 0 0 0 9999px rgb(4 11 38 / 20%);
+    }
+}
+
+@media (max-width: 639px) {
+    .input,
+    .kobiza-merchant input,
+    .kobiza-merchant select,
+    .kobiza-merchant textarea {
+        font-size: 16px !important;
+    }
+}
+
+@layer utilities {
+    .scrollbar-none::-webkit-scrollbar {
+        display: none;
+    }
+
+    .scrollbar-none {
+        scrollbar-width: none;
+    }
+}
