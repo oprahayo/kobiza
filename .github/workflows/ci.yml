@@ -14,7 +14,7 @@ jobs:
 
     steps:
       - name: Check out repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Set up PHP
         uses: shivammathur/setup-php@v2
@@ -24,7 +24,7 @@ jobs:
           coverage: none
 
       - name: Set up Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v5
         with:
           node-version: '22'
           cache: npm
@@ -43,11 +43,11 @@ jobs:
       - name: Check PHP formatting
         run: ./vendor/bin/pint --test
 
+      - name: Build production assets
+        run: npm run build
+
       - name: Run application tests
         run: php artisan test --compact
 
       - name: Run scanner tests
         run: npm run test:scan
-
-      - name: Build production assets
-        run: npm run build
