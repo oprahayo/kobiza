@@ -51,3 +51,5 @@ jobs:
 
       - name: Run scanner tests
         run: npm run test:scan
+        env:
+          LARAVEL_BYPASS_ENV_CHECK: '1'
